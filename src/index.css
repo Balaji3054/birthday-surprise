@@ -1,0 +1,1060 @@
+/* =====================================================================
+   BIRTHDAY SURPRISE — GLOBAL STYLES
+   Sections:
+     1. Design tokens
+     2. Reset & base
+     3. Shared building blocks (glass, buttons, page layout)
+     4. Global overlays (petals, confetti, music, home button)
+     5. Decorations (hearts, roses)
+     6. Login page
+     7. Gallery page
+     8. Poem page
+     9. Finale page
+    10. Animations & accessibility
+   ===================================================================== */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  --blush: #f8d7e1;
+  --blush-soft: #fdebf0;
+  --rose: #c2365f;
+  --rose-deep: #8f1f45;
+  --gold: #d9b77e;
+  --gold-soft: #f0dcb8;
+  --cream: #fff4ea;
+  --warm-white: #fffaf6;
+  --ink: #4a2332;
+  --ink-soft: #7a4a5c;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-script: 'Dancing Script', cursive;
+  --font-body: 'Poppins', system-ui, -apple-system, sans-serif;
+
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --shadow-soft: 0 12px 40px rgba(143, 31, 69, 0.16);
+  --radius: 28px;
+}
+
+/* ---------- 2. Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fixed gradient backdrop (a pseudo-element is smoother on phones than
+   background-attachment: fixed). */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(900px 600px at 15% 10%, rgba(248, 215, 225, 0.9), transparent 60%),
+    radial-gradient(800px 600px at 90% 90%, rgba(240, 220, 184, 0.7), transparent 60%),
+    linear-gradient(160deg, #fff7ef 0%, #fde6ec 55%, #f9d3de 100%);
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- 3. Shared building blocks ---------- */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(4.5rem, 9vh, 6rem) 1.1rem 5.5rem;
+  overflow-x: clip;
+}
+
+.page--center {
+  justify-content: center;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-title {
+  font-size: clamp(1.6rem, 5.4vw, 2.7rem);
+  text-align: center;
+  background: linear-gradient(120deg, var(--rose-deep), var(--rose) 50%, #b98a4a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 1.6rem;
+  max-width: 820px;
+  text-wrap: balance;
+}
+
+/* Buttons */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0 2rem;
+  border: none;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #e0587f 0%, var(--rose) 50%, var(--rose-deep) 100%);
+  box-shadow:
+    0 10px 26px rgba(194, 54, 95, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 34px rgba(194, 54, 95, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-primary:disabled {
+  opacity: 0.8;
+  cursor: progress;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-glow {
+  animation: glowPulse 2.4s ease-in-out infinite;
+}
+
+.btn-link {
+  background: none;
+  min-height: 44px;
+  padding: 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.btn-link:hover {
+  color: var(--rose);
+}
+
+/* ---------- 4. Global overlays ---------- */
+.petal-canvas,
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.petal-canvas {
+  z-index: 5;
+}
+
+.confetti-canvas {
+  z-index: 60;
+}
+
+.music-controls {
+  position: fixed;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-btn,
+.home-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--rose);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.music-btn:hover:not(:disabled),
+.home-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  color: var(--rose-deep);
+}
+
+.music-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.music-btn.pulse {
+  animation: glowPulse 1.6s ease-in-out infinite;
+}
+
+.music-hint {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: var(--warm-white);
+  color: var(--rose-deep);
+  box-shadow: var(--shadow-soft);
+  animation: fadeUp 0.5s ease both;
+}
+
+.home-btn {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top));
+  left: 14px;
+  z-index: 100;
+  width: 44px;
+  height: 44px;
+}
+
+/* ---------- 5. Decorations ---------- */
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.float-heart {
+  position: absolute;
+  bottom: -50px;
+  left: var(--x);
+  font-size: var(--s);
+  color: var(--rose);
+  opacity: 0;
+  animation: floatUp var(--d) linear var(--delay) infinite;
+  will-change: transform, opacity;
+}
+
+.rose-deco {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.85;
+  filter: drop-shadow(0 8px 14px rgba(143, 31, 69, 0.25));
+  animation: sway 7s ease-in-out infinite;
+}
+
+.rose-tl { top: -34px; left: -34px; }
+.rose-tr { top: -20px; right: -26px; animation-delay: -2s; }
+.rose-bl { bottom: -30px; left: -30px; animation-delay: -4s; }
+.rose-br { bottom: -40px; right: -40px; animation-delay: -1s; }
+
+/* The decorations are positioned against the page edges */
+.login-wrap,
+.gallery-wrap,
+.poem-wrap {
+  position: static;
+}
+
+.login-wrap > .rose-deco,
+.gallery-wrap > .rose-deco,
+.poem-wrap > .rose-deco {
+  position: fixed;
+  z-index: 1;
+}
+
+/* ---------- 6. Login page ---------- */
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: clamp(1.6rem, 6vw, 2.6rem);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.login-badge {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #e0587f, var(--rose-deep));
+  box-shadow: 0 0 0 8px rgba(224, 88, 127, 0.15), 0 10px 24px rgba(194, 54, 95, 0.4);
+}
+
+.login-title {
+  font-size: clamp(1.8rem, 7vw, 2.4rem);
+  background: linear-gradient(120deg, var(--rose-deep), var(--rose) 55%, #b98a4a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-sub {
+  margin: 0.6rem 0 1.6rem;
+  color: var(--ink-soft);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.field {
+  text-align: left;
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  display: block;
+  margin: 0 0 0.4rem 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+}
+
+.field input {
+  width: 100%;
+  height: 54px;
+  padding: 0 1.1rem;
+  border: 1.5px solid rgba(194, 54, 95, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 1rem; /* 16px+ prevents iOS zoom on focus */
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.field input::placeholder {
+  color: #b996a4;
+}
+
+.field input:focus {
+  border-color: var(--rose);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(194, 54, 95, 0.14), 0 0 24px rgba(240, 128, 160, 0.35);
+}
+
+.error-slot {
+  min-height: 3.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-msg {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--rose-deep);
+}
+
+/* ---------- 7. Gallery page ---------- */
+.gallery-wrap {
+  max-width: 1040px;
+}
+
+.polaroid-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start; /* each polaroid takes its own photo's height */
+  gap: clamp(1.1rem, 4vw, 2.2rem) clamp(0.9rem, 3vw, 2rem);
+  padding: 0.6rem 0.2rem 2.2rem;
+}
+
+.polaroid {
+  position: relative;
+  padding: clamp(7px, 2vw, 12px) clamp(7px, 2vw, 12px) 0;
+  background: #fffdfb;
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(110, 40, 70, 0.22), 0 2px 6px rgba(110, 40, 70, 0.1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* little "tape" on top of each photo */
+.polaroid::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 70px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(240, 220, 184, 0.75);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.polaroid-frame {
+  position: relative;
+  aspect-ratio: 3 / 4; /* replaced inline by each photo's real shape once loaded */
+  overflow: hidden;
+  background: linear-gradient(135deg, #f9dde6, #fdf0f3);
+}
+
+/* "contain" = the whole photo is always visible, never cropped */
+.polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.7s ease 0.15s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.polaroid-frame img.is-revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Big heart that covers each photo until it is tapped */
+.heart-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: none;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.85), transparent 55%),
+    linear-gradient(135deg, #fbd5e0, #fde9ee);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.heart-cover__svg {
+  width: 62%;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(143, 31, 69, 0.35));
+}
+
+.heart-cover__hint {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--rose-deep);
+}
+
+/* Tiny hearts that fly out of the burst */
+.burst-origin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.burst-heart {
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 1;
+  transform-origin: center;
+}
+
+.gallery-hint {
+  margin: -0.8rem 0 1.4rem;
+  text-align: center;
+  color: var(--ink-soft);
+  font-weight: 300;
+}
+
+.polaroid-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--rose);
+  font-size: 0.8rem;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.8), transparent 55%),
+    linear-gradient(135deg, #f8d0dc, #fbe7ed);
+}
+
+.polaroid-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.2em;
+  padding: 0.6rem 0.3rem 0.8rem;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: clamp(1.05rem, 3.6vw, 1.45rem);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+@media (min-width: 720px) {
+  .polaroid-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 8. Poem page ---------- */
+.poem-wrap {
+  max-width: 680px;
+}
+
+.poem-card {
+  width: 100%;
+  padding: clamp(1.6rem, 6vw, 3rem) clamp(1.3rem, 6vw, 3rem);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(255, 247, 238, 0.82), rgba(253, 230, 236, 0.78));
+  text-align: center;
+}
+
+.poem-line {
+  font-family: var(--font-script);
+  font-size: clamp(1.35rem, 5.2vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+  min-height: 1.5em;
+}
+
+.poem-gap {
+  height: 1.2rem;
+}
+
+.caret::after {
+  content: '|';
+  margin-left: 2px;
+  color: var(--rose);
+  animation: blink 0.9s steps(1) infinite;
+}
+
+.poem-actions {
+  margin-top: 1.8rem;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 9. Finale page ---------- */
+.finale-wrap {
+  max-width: 960px;
+}
+
+.scene {
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 244, 234, 0.7), rgba(249, 208, 222, 0.55));
+}
+
+.scene-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.finale-text {
+  text-align: center;
+  margin-top: 1.8rem;
+}
+
+.finale-title {
+  font-size: clamp(1.9rem, 7vw, 3.4rem);
+  background: linear-gradient(120deg, var(--rose-deep), var(--rose) 45%, #b98a4a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-wrap: balance;
+  filter: drop-shadow(0 4px 14px rgba(240, 128, 160, 0.35));
+}
+
+.finale-message {
+  max-width: 560px;
+  margin: 1rem auto 0;
+  font-size: clamp(1rem, 3.6vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.finale-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.8rem;
+}
+
+/* ---------- Forever page: photo heart collage ---------- */
+.forever-wrap {
+  max-width: 600px;
+}
+
+.forever-box {
+  position: relative;
+  width: min(94vw, 540px);
+  aspect-ratio: 1 / 1.05;
+  margin: 0 auto;
+}
+
+.forever-dot {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  font-size: clamp(0.8rem, 3.2vw, 1.25rem);
+  line-height: 1;
+  color: var(--rose);
+  filter: drop-shadow(0 0 6px rgba(240, 128, 160, 0.6));
+}
+
+/* Fixed frame; the photo inside is "contain" so nothing is ever cropped */
+.forever-photo {
+  position: absolute;
+  z-index: 2;
+  width: 24%;
+  aspect-ratio: 4 / 5;
+  padding: clamp(3px, 1vw, 6px);
+  background: #fffdfb;
+  border-radius: 4px;
+  box-shadow: 0 8px 22px rgba(110, 40, 70, 0.28);
+}
+
+.forever-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: linear-gradient(135deg, #f9dde6, #fdf0f3);
+}
+
+.forever-photo__placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--rose);
+  background: linear-gradient(135deg, #f8d0dc, #fbe7ed);
+}
+
+.forever-name {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  width: 32%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.forever-name__text {
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 8vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--rose-deep);
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+}
+
+.forever-name__sub {
+  margin-top: 0.3rem;
+  font-size: clamp(0.72rem, 3vw, 1.05rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.forever-wish {
+  margin-top: 1.4rem;
+  text-align: center;
+  max-width: 520px;
+}
+
+.forever-wish__title {
+  font-size: clamp(1.35rem, 5.6vw, 2.1rem);
+  background: linear-gradient(120deg, var(--rose-deep), var(--rose) 50%, #b98a4a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-wrap: balance;
+}
+
+.forever-wish__text {
+  margin-top: 0.6rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.forever-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+/* Everything on this page is centred */
+.forever-wrap {
+  text-align: center;
+}
+
+.forever-wrap .page-title,
+.forever-wish,
+.forever-actions,
+.forever-name {
+  text-align: center;
+}
+
+.forever-wish {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Magic page: photos made of stars ---------- */
+.magic-wrap {
+  max-width: 960px;
+  text-align: center;
+}
+
+.magic-box {
+  width: min(96vw, 900px);
+  margin: 0 auto;
+}
+
+.magic-canvas {
+  display: block;
+  margin: 0 auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.magic-hint {
+  margin-top: 1rem;
+  padding: 0 0.5rem;
+  text-align: center;
+  color: #e6defa;
+  font-weight: 300;
+  min-height: 1.6em;
+}
+
+/* ---------- Night sky background (last page) ---------- */
+.night-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 45% at 80% 8%, rgba(120, 110, 220, 0.38), transparent 70%),
+    radial-gradient(900px 600px at 10% 100%, rgba(194, 54, 95, 0.2), transparent 60%),
+    linear-gradient(180deg, #080b26 0%, #131a4a 50%, #2d2358 82%, #4a2a5c 100%);
+}
+
+/* the whole star field drifts slowly sideways */
+.night-sky__stars {
+  position: absolute;
+  inset: -4% -6%;
+  animation: starDrift 70s ease-in-out infinite alternate;
+}
+
+.night-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.75);
+  animation: twinkleStar 3s ease-in-out infinite;
+}
+
+.night-moon {
+  position: absolute;
+  top: clamp(4.5rem, 10vh, 7rem);
+  right: clamp(1rem, 9vw, 9rem);
+  width: clamp(76px, 19vw, 140px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fffdf0 0%, #f7ecbd 55%, #e6d28c 100%);
+  box-shadow:
+    0 0 30px 8px rgba(255, 244, 190, 0.5),
+    0 0 90px 30px rgba(255, 236, 160, 0.25);
+  animation: moonFloat 9s ease-in-out infinite alternate, moonGlow 5s ease-in-out infinite alternate;
+}
+
+.night-moon__crater {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(190, 168, 100, 0.35);
+  box-shadow: inset 2px 2px 4px rgba(150, 128, 70, 0.35);
+}
+.night-moon__crater--1 { width: 22%; height: 22%; left: 22%; top: 28%; }
+.night-moon__crater--2 { width: 14%; height: 14%; left: 58%; top: 18%; }
+.night-moon__crater--3 { width: 17%; height: 17%; left: 52%; top: 58%; }
+
+/* soft clouds that slowly cross the sky */
+.night-cloud {
+  position: absolute;
+  left: -50%;
+  height: 70px;
+  width: 45%;
+  border-radius: 999px;
+  background: rgba(190, 180, 255, 0.14);
+  filter: blur(22px);
+  animation: cloudDrift 70s linear infinite;
+}
+.night-cloud--1 { top: 22%; }
+.night-cloud--2 { top: 58%; height: 90px; animation-duration: 95s; animation-delay: -40s; }
+
+/* shooting stars */
+.shooting-star {
+  position: absolute;
+  width: 130px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff);
+  opacity: 0;
+  transform: rotate(35deg);
+  animation: shoot 8s linear infinite;
+}
+.shooting-star--1 { top: 8%; left: 30%; animation-delay: 1s; }
+.shooting-star--2 { top: 20%; left: 62%; animation-delay: 4.5s; animation-duration: 10s; }
+.shooting-star--3 { top: 4%; left: 8%; animation-delay: 7.5s; animation-duration: 12s; }
+
+/* light text on the dark sky */
+.forever-wrap--night .page-title,
+.forever-wrap--night .forever-wish__title {
+  background: linear-gradient(120deg, #ffe9a8, #ffffff 50%, #ffc2d6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.forever-wrap--night .forever-wish__text {
+  color: #e6defa;
+}
+
+.forever-wrap--night .forever-name__text {
+  color: #ffe9a8;
+  text-shadow: 0 0 18px rgba(255, 233, 168, 0.7);
+}
+
+.forever-wrap--night .forever-name__sub {
+  color: #f3e6c8;
+}
+
+.forever-wrap--night .forever-dot {
+  color: #ff9db9;
+  filter: drop-shadow(0 0 7px rgba(255, 157, 185, 0.8));
+}
+
+.forever-wrap--night .btn-link {
+  color: #d9d0f2;
+}
+
+.forever-wrap--night .btn-link:hover {
+  color: #ffe9a8;
+}
+
+@keyframes twinkleStar {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes starDrift {
+  from { transform: translateX(-2%); }
+  to { transform: translateX(2%) translateY(1.5%); }
+}
+
+@keyframes moonFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(-14px); }
+}
+
+@keyframes moonGlow {
+  from { box-shadow: 0 0 26px 6px rgba(255, 244, 190, 0.42), 0 0 80px 24px rgba(255, 236, 160, 0.2); }
+  to { box-shadow: 0 0 40px 12px rgba(255, 244, 190, 0.6), 0 0 110px 40px rgba(255, 236, 160, 0.32); }
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(330vw); }
+}
+
+@keyframes shoot {
+  0% { opacity: 0; transform: translate(0, 0) rotate(35deg); }
+  3% { opacity: 1; }
+  12% { opacity: 0; transform: translate(260px, 190px) rotate(35deg); }
+  100% { opacity: 0; transform: translate(260px, 190px) rotate(35deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-sky__stars,
+  .night-moon,
+  .night-cloud,
+  .shooting-star {
+    animation: none;
+  }
+}
+
+/* SVG character animation (walking) */
+.leg,
+.arm-swing {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+.walking .leg-a {
+  animation: swing 0.55s ease-in-out infinite alternate;
+}
+.walking .leg-b {
+  animation: swing 0.55s ease-in-out infinite alternate-reverse;
+}
+.walking .arm-swing {
+  animation: swing 0.55s ease-in-out infinite alternate-reverse;
+}
+
+.twinkle {
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+/* Candle flame flicker */
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: scale(1, 1) rotate(-3deg); }
+  to { transform: scale(0.9, 1.12) rotate(3deg); }
+}
+
+/* ---------- 10. Animations & accessibility ---------- */
+@keyframes floatUp {
+  0% { transform: translateY(0) translateX(0) rotate(-10deg); opacity: 0; }
+  10% { opacity: var(--o); }
+  50% { transform: translateY(-55vh) translateX(16px) rotate(6deg); }
+  100% { transform: translateY(-115vh) translateX(-12px) rotate(12deg); opacity: 0; }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(5deg) translateY(-6px); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 10px 26px rgba(194, 54, 95, 0.38), 0 0 0 0 rgba(240, 128, 160, 0.55); }
+  50% { box-shadow: 0 12px 34px rgba(194, 54, 95, 0.55), 0 0 0 14px rgba(240, 128, 160, 0); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes swing {
+  from { transform: rotate(-22deg); }
+  to { transform: rotate(22deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .rose-deco {
+    opacity: 0.6;
+  }
+  .btn {
+    width: min(100%, 360px);
+  }
+  .music-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-heart,
+  .rose-deco,
+  .btn-glow,
+  .twinkle {
+    animation: none;
+  }
+}
